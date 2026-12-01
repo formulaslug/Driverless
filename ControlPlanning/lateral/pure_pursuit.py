@@ -4,8 +4,8 @@ class PurePursuit():
     def __init__(self, K_dd, min_lookahead, wheelbase, max_steer):
         self.K_dd = K_dd
         self.min_lookahead = min_lookahead
-        self.wheelbase = wheelbase
-        self.max_steer = max_steer # radians, physical limit of the front wheels
+        self.wheelbase = wheelbase 
+        self.max_steer = max_steer # Radians, physical limit of the front wheels
 
 
 
@@ -33,7 +33,7 @@ class PurePursuit():
         pure pursuit algorithm, uses lookahead point from set of waypoinys which dist scales with velocity,
         and returns a steering angle in radians(delta)
         """
-        #L scales on velocity fo k_dd constant, min_lookahead is a safety if v is near 0
+        # L scales on velocity fo k_dd constant, min_lookahead is a safety if v is near 0
         L = max(self.K_dd * v, self.min_lookahead)
 
 
@@ -45,9 +45,9 @@ class PurePursuit():
                 min_dist = dist
                 closest_idx = i
 
-        lookahead = waypoints[-1]  # safety to end waypoint 
+        lookahead = waypoints[-1]  # Safety to end waypoint 
 
-        #for each waypoint past the index of the closest one, set the one to lookahead if its past distance L
+        # For each waypoint past the index of the closest one, set the one to lookahead if its past distance L
         for waypoint in waypoints[closest_idx:]:
             if self.distance_to(waypoint, x, y) >= L:
                 lookahead = list(waypoint)
@@ -61,7 +61,7 @@ class PurePursuit():
 
         delta = np.arctan(k * self.wheelbase)
 
-        # never command more than the wheels can physically turn
+        # Never command more than the wheels can physically turn
         delta = float(np.clip(delta, -self.max_steer, self.max_steer))
 
         return delta

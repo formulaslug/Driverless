@@ -1,6 +1,6 @@
 import numpy as np
 
-# Simple test tracks, all starting at the origin heading +x (vehicle frame)
+# Simple test tracks, all starting at the origin +x heading
 
 
 def straight_path(length=20.0, spacing=0.5, y=0.0):

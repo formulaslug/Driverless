@@ -12,7 +12,6 @@ DT = 0.01
 
 
 class MockPathPlanning:
-    """Fake path planner: sine-wave path, hands out the next few waypoints + a desired speed."""
     def __init__(self, length=150.0, amplitude=3.0, wavelength=30.0, window=40):
         xs = np.arange(0.0, length, 0.5)
         self.path = np.column_stack([xs, amplitude * np.sin(2 * np.pi * xs / wavelength)])
@@ -23,15 +22,12 @@ class MockPathPlanning:
         waypoints = self.path[closest:closest + self.window]
         v_desired = 5.0 + 2.0 * np.sin(2 * np.pi * t / 15.0)
 
-        # Slow down to 0 at the end of the path
-        # Use continuous distance left (not waypoint count) so v_desired doesn't staircase
         dist_left = np.linalg.norm(self.path[-1] - [x, y])
         v_desired = min(v_desired, np.sqrt(2 * 1.0 * max(dist_left - 0.5, 0.0)))  # stop 0.5 m short
         return waypoints, v_desired
 
 
 class BicycleModel:
-    """Kinematic bicycle model driven by throttle and steering wheel angle."""
     def __init__(self, x=0.0, y=0.0, yaw=0.0, v=0.0):
         self.x, self.y, self.yaw, self.v = x, y, yaw, v
 
@@ -46,15 +42,15 @@ class BicycleModel:
 
 def run():
     planner = MockPathPlanning()
-    car = BicycleModel(yaw=0)  # start not facing track angle
+    car = BicycleModel(yaw=0)  #Start not facing track angle
     controller = Controller()
 
     t = 0.0
     log = []
-    while t < 60.0:  # safety time limit
+    while t < 60.0:  
         waypoints, v_desired = planner.plan(car.x, car.y, t)
         if t > 1.0 and car.v < 0.05 and v_desired < 0.1:
-            break  # stopped at end of path
+            break  # Stops when car is supposed to stop and is stopped
 
         throttle, wheel_deg = controller.update(car.x, car.y, car.yaw, car.v, t, v_desired, waypoints)
         log.append((t, car.x, car.y, car.v, v_desired, throttle))

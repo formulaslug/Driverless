@@ -25,7 +25,7 @@ class Controller:
     def update(self, x, y, yaw, v, t, v_desired, waypoints):
         if waypoints is None or len(waypoints) == 0:
             a_des = self.longitudinal.update_des_accel(v, 0.0, t)
-            throttle = min(self.throttle_control.calc_output(a_des), 0.0) # never accelerate without a path
+            throttle = min(self.throttle_control.calc_output(a_des), 0.0) # Never accelerate without a path
             return throttle, 0.0
 
         if v_desired is None or not np.isfinite(v_desired):

@@ -36,7 +36,7 @@ class GainScheduler:
             self.t_ramp_end = t + time_to_change
             g = self.gains
 
-            # defining our rate of change per gain
+            # Defining our rate of change per gain
             self.rate = Gains(
                 (target.KP - g.KP) / time_to_change,
                 (target.KI - g.KI) / time_to_change,

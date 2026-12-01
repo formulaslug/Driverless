@@ -7,7 +7,6 @@ from lateral.pure_pursuit import PurePursuit
 
 
 def rotate(path, angle):
-    """Rotate an (N, 2) path about the origin by angle (rad)."""
     c, s = np.cos(angle), np.sin(angle)
     return np.asarray(path) @ np.array([[c, s], [-s, c]])
 

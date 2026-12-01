@@ -23,5 +23,5 @@ def test_no_integral_windup_while_saturated(pid):
 
 def test_repeated_timestamp_returns_previous_output(pid):
     a1 = pid.update_des_accel(3.0, 5.0, 1.0)
-    a2 = pid.update_des_accel(0.0, 50.0, 1.0)  # same t -> dt=0, must not divide by zero
+    a2 = pid.update_des_accel(0.0, 50.0, 1.0) 
     assert a2 == a1
