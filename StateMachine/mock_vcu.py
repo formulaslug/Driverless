@@ -194,7 +194,7 @@ def run_sdc_trip_scenario(log: Callable[[str], None] = print) -> None:
     vcu.ebs_sound_active = True
     status, act = sm.step(vcu.step())
     _expect(status.current_state == MacroState.DS_EMERGENCY, f"expected DS_EMERGENCY, got {status.current_state.name}")
-    _expect(status.dssi_status == DSSIStatus.CONTINUOUS_BLUE, "DSSI should be continuous blue in DS_Emergency")
+    _expect(status.dssi_status == DSSIStatus.FLASHING_BLUE, "DSSI should be flashing blue in DS_Emergency")
     _expect(status.ebs_trigger_cmd and not act.gated, "EBS must be commanded and actuation gated off")
 
     log("DSMS off & brakes released, EBS sound still on -> expect DS_Emergency")

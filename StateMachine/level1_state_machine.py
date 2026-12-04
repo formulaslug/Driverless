@@ -56,14 +56,15 @@ VALID_DRIVERLESS_MISSIONS: Set[Mission] = {
     Mission.SKIDPAD,
     Mission.AUTOCROSS,
     Mission.TRACKDRIVE,
+    # TODO: add EBS test mission once it exists in Mission.
 }
 
 STATE_DSSI_MAP: Dict[MacroState, DSSIStatus] = {
     MacroState.DS_OFF:         DSSIStatus.OFF,
     MacroState.DS_READY:       DSSIStatus.CONTINUOUS_YELLOW,
     MacroState.DS_DRIVING:     DSSIStatus.FLASHING_YELLOW,
-    MacroState.DS_FINISHED:    DSSIStatus.FLASHING_BLUE,
-    MacroState.DS_EMERGENCY:   DSSIStatus.CONTINUOUS_BLUE,
+    MacroState.DS_FINISHED:    DSSIStatus.CONTINUOUS_BLUE,
+    MacroState.DS_EMERGENCY:   DSSIStatus.FLASHING_BLUE,
     MacroState.MANUAL_DRIVING: DSSIStatus.OFF,
 }
 

@@ -148,7 +148,7 @@ def test_transition_ds_finished_to_ds_off(state_machine: Level1StateMachine) -> 
             break
 
     assert state_machine.current_state == MacroState.DS_FINISHED
-    assert state_machine.dssi_status == DSSIStatus.FLASHING_BLUE
+    assert state_machine.dssi_status == DSSIStatus.CONTINUOUS_BLUE
 
     # Exit to DS_Off
     t += 0.02

@@ -31,7 +31,7 @@ def test_vcu_watchdog_timeout_trips_emergency(state_machine: Level1StateMachine)
     status, act = state_machine.step(tel)
 
     assert status.current_state == MacroState.DS_EMERGENCY
-    assert status.dssi_status == DSSIStatus.CONTINUOUS_BLUE
+    assert status.dssi_status == DSSIStatus.FLASHING_BLUE
     assert status.error_code & DiagnosticErrorCode.WATCHDOG_TIMEOUT_VCU
     assert status.error_flags[2]  # Bit 2 corresponds to WATCHDOG_TIMEOUT_VCU
     assert status.ebs_trigger_cmd is True

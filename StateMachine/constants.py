@@ -25,7 +25,7 @@ THROTTLE_ZERO_NORM: float = 0.0
 STEERING_ZERO_RAD: float = 0.0
 
 # Normalized and physical rack actuation bounds
-THROTTLE_MIN_NORM: float = 0.0
+THROTTLE_MIN_NORM: float = -0.2  # negative throttle requests regenerative braking
 THROTTLE_MAX_NORM: float = 1.0
 BRAKE_MIN_NORM: float = 0.0
 BRAKE_MAX_NORM: float = 1.0
